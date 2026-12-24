@@ -1,0 +1,6 @@
+Risk statement,Category,Business process,Sub-process,Risk owner,Risk champion,Inherent likelihood (1-5),Inherent impact (1-5),SLE,Cycle reference
+Phishing emails steal employee login details,Technology,IT Operations,Access management,Marcus Lee,Priya Raman,4,4,300000,RCSA-2026-3
+Warehouse fire destroys finished goods stock,Operational,Inventory & Logistics,Warehousing,Kenji Watanabe,Daniel Okafor,2,5,1200000,RCSA-2026-3
+Exchange rate changes reduce profit on imported parts,Financial,Procure to Pay,Purchasing & payments,Elena Petrova,Daniel Okafor,3,3,250000,RCSA-2026-3
+Slow complaint handling damages the company's reputation,Reputational,Customer Service,Complaints handling,Sofia Rossi,Grace Mensah,3,2,60000,RCSA-2026-3
+Competitor launches a cheaper product before ours,Strategic,Product Development,Product launch,Lina Park,Grace Mensah,,,,RCSA-2026-3

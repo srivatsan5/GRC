@@ -1,0 +1,5 @@
+Risk statement,Category,Business process,Sub-process,Risk owner,Risk champion,Inherent likelihood (1-5),Inherent impact (1-5),SLE,Cycle reference
+Office network cable failure stops branch work,Technology,IT Operations,ERP administration,Marcus Lee,Priya Raman,9,3,50000,RCSA-2026-3
+Forklift battery shortage delays deliveries,Operational,Inventory & Logistics,Distribution,Kenji Watanabe,Daniel Okafor,3,,40000,RCSA-2026-3
+,Financial,Record to Report,Reconciliation,Elena Petrova,Daniel Okafor,2,3,30000,RCSA-2026-3
+Late training records cause an audit finding,Compliance,Hire to Retire,Payroll,Nadia Rahman,Grace Mensah,2,3,20000,RCSA-2030-9

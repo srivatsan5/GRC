@@ -2,7 +2,7 @@
 module.exports = {
   apps: [
     {
-      name: 'pericope-api',
+      name: 'erma-grc-api',
       script: 'dist/server.js',
       cwd: __dirname,
       instances: 1, // the user store and audit chain are file-based: run a single instance

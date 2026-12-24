@@ -1776,7 +1776,7 @@
       "session": {
         "type": "apiKey",
         "in": "cookie",
-        "name": "pericope_session"
+        "name": "erma_session"
       },
       "bearer": {
         "type": "http",

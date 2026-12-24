@@ -1,4 +1,4 @@
-# Deploying Pericope
+# Deploying ERMA-GRC
 
 There are two parts to run: the **web app** (repo root) and the **API** (`api/`). Data lives in
 your **Oracle Autonomous Database**, reached through ORDS.

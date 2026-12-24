@@ -1,12 +1,12 @@
 'use client'
 
-import { PericopeLayout } from '@/components/pericope-layout'
+import { AppLayout } from '@/components/app-layout'
 import { BcpPage } from '@/components/pages/bcp'
 
 export default function Page() {
   return (
-    <PericopeLayout>
+    <AppLayout>
       <BcpPage />
-    </PericopeLayout>
+    </AppLayout>
   )
 }

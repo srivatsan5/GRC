@@ -1,14 +1,14 @@
 import { Suspense } from 'react'
-import { PericopeLayout } from '@/components/pericope-layout'
+import { AppLayout } from '@/components/app-layout'
 import { LoadingState } from '@/components/data-state'
 import { RiskMonitoringPage } from '@/components/pages/risk-monitoring'
 
 export default function MonitoringRoute() {
   return (
-    <PericopeLayout>
+    <AppLayout>
       <Suspense fallback={<LoadingState />}>
         <RiskMonitoringPage />
       </Suspense>
-    </PericopeLayout>
+    </AppLayout>
   )
 }

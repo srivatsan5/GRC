@@ -2,7 +2,7 @@ import { SignJWT, jwtVerify } from 'jose'
 import type { CookieOptions } from 'express'
 import type { Config } from '../config.js'
 
-export const SESSION_COOKIE = 'pericope_session'
+export const SESSION_COOKIE = 'erma_session'
 
 export interface SessionClaims {
   sub: string
@@ -20,8 +20,8 @@ export class SessionService {
     return new SignJWT({ ver: tokenVersion })
       .setProtectedHeader({ alg: 'HS256' })
       .setSubject(userId)
-      .setIssuer('pericope-api')
-      .setAudience('pericope-web')
+      .setIssuer('erma-grc-api')
+      .setAudience('erma-grc-web')
       .setIssuedAt()
       .setExpirationTime(`${this.config.SESSION_TTL_MINUTES}m`)
       .sign(this.key)
@@ -30,8 +30,8 @@ export class SessionService {
   async verify(token: string): Promise<SessionClaims | null> {
     try {
       const { payload } = await jwtVerify(token, this.key, {
-        issuer: 'pericope-api',
-        audience: 'pericope-web',
+        issuer: 'erma-grc-api',
+        audience: 'erma-grc-web',
         algorithms: ['HS256'],
       })
       if (typeof payload.sub !== 'string' || typeof payload.ver !== 'number') return null

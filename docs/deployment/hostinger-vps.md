@@ -1,4 +1,4 @@
-# Deploying Pericope (Hostinger / any VPS)
+# Deploying ERMA-GRC (Hostinger / any VPS)
 
 > Using Docker instead? See [../DEPLOYMENT.md](../DEPLOYMENT.md). Run the database migrations first either way (step 1 there).
 
@@ -32,7 +32,7 @@ CORS_ORIGINS=https://datapulsefusion.com
 COOKIE_SECURE=true
 COOKIE_DOMAIN=.datapulsefusion.com
 JWT_SECRET=<48+ random characters>
-DATA_DIR=/home/<user>/pericope-data
+DATA_DIR=/home/<user>/erma-grc-data
 ORDS_BASE_URL=https://<adb-host>/ords/<schema>
 ORDS_TOKEN_URL=https://<adb-host>/ords/<schema>/oauth/token
 ORDS_CLIENT_ID=<new, rotated client id>

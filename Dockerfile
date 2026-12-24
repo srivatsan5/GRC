@@ -1,6 +1,6 @@
-# Pericope web app: production image (Next.js standalone output).
-#   docker build -t pericope-web .
-#   docker run -p 3000:3000 -e API_URL=https://api.example.com pericope-web
+# ERMA-GRC web app: production image (Next.js standalone output).
+#   docker build -t erma-grc-web .
+#   docker run -p 3000:3000 -e API_URL=https://api.example.com erma-grc-web
 # API_URL is read when the container starts, so the same image works in every environment.
 
 FROM node:22-alpine AS deps

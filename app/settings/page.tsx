@@ -1,15 +1,15 @@
 'use client'
 
-import { PericopeLayout } from '@/components/pericope-layout'
+import { AppLayout } from '@/components/app-layout'
 import { RequirePermission } from '@/components/require-permission'
 import { SettingsPage } from '@/components/pages/settings'
 
 export default function SettingsRoute() {
   return (
-    <PericopeLayout>
+    <AppLayout>
       <RequirePermission action="admin">
         <SettingsPage />
       </RequirePermission>
-    </PericopeLayout>
+    </AppLayout>
   )
 }

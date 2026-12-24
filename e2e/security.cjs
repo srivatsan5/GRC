@@ -18,7 +18,7 @@ const check = (name, ok, extra = '') => { results.push(`${ok ? 'PASS' : 'FAIL'} 
   check('no "sign in as" persona buttons', (await p.locator('text=Or sign in as').count()) === 0);
 
   // 2. Wrong password
-  await p.fill('#login-email', 'admin@pericope.local');
+  await p.fill('#login-email', 'admin@erma-grc.local');
   await p.fill('#login-password', 'wrong-password-123');
   await p.click('button[type=submit]');
   const loginAlert = p.locator('form').locator('xpath=..').locator('div[role=alert]')
@@ -33,9 +33,9 @@ const check = (name, ok, extra = '') => { results.push(`${ok ? 'PASS' : 'FAIL'} 
   await p.waitForTimeout(800);
   await p.screenshot({ path: './e2e/screenshots/02-dashboard.png' });
   const cookies = await ctx.cookies();
-  const sess = cookies.find(c => c.name === 'pericope_session');
+  const sess = cookies.find(c => c.name === 'erma_session');
   check('session cookie is httpOnly', !!sess && sess.httpOnly, sess ? `sameSite=${sess.sameSite}` : 'missing');
-  check('session token not readable from JS', !(await p.evaluate(() => document.cookie)).includes('pericope_session'));
+  check('session token not readable from JS', !(await p.evaluate(() => document.cookie)).includes('erma_session'));
   await p.waitForTimeout(1500); // headline figures count up
   const activeRisks = await p.locator('section[aria-label="Headline figures"] > div').first().innerText();
   check('dashboard shows risks loaded through API from DB', /\b2[0-9]\b|\b[1-9][0-9]\b/.test(activeRisks), activeRisks.replace(/\n/g, ' | '));
@@ -44,7 +44,7 @@ const check = (name, ok, extra = '') => { results.push(`${ok ? 'PASS' : 'FAIL'} 
   await p.goto(BASE + '/users', { waitUntil: 'networkidle' });
   await p.click('text=Add user');
   await p.fill('#nu-name', 'Anthony Muller');
-  await p.fill('#nu-email', 'anthony@pericope.local');
+  await p.fill('#nu-email', 'anthony@erma-grc.local');
   await p.selectOption('#nu-role', 'Assessor');
   await p.fill('#nu-dept', 'Operations');
   await p.fill('#nu-password', 'short');
@@ -55,7 +55,7 @@ const check = (name, ok, extra = '') => { results.push(`${ok ? 'PASS' : 'FAIL'} 
   check('weak password blocked (form + server)', stillOpen && /12 characters/.test(weakResp.error?.message || ''), weakResp.error?.message);
   await p.fill('#nu-password', 'Assessor-pass-2026');
   await p.click('button:has-text("Create user")');
-  await p.waitForSelector('td:has-text("anthony@pericope.local")', { timeout: 10000 });
+  await p.waitForSelector('td:has-text("anthony@erma-grc.local")', { timeout: 10000 });
   await p.screenshot({ path: './e2e/screenshots/03-users.png' });
   check('user created via API and listed', true);
 
@@ -88,7 +88,7 @@ const check = (name, ok, extra = '') => { results.push(`${ok ? 'PASS' : 'FAIL'} 
   check('sign out returns to login', true);
 
   // 8. Assessor: limited navigation and permissions
-  await p.fill('#login-email', 'anthony@pericope.local');
+  await p.fill('#login-email', 'anthony@erma-grc.local');
   await p.fill('#login-password', 'Assessor-pass-2026');
   await p.click('button[type=submit]');
   await p.waitForSelector('text=Dashboard', { timeout: 15000 });

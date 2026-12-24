@@ -12,7 +12,7 @@ export type ApiAuditEntry = components['schemas']['AuditEntry']
 
 declare global {
   interface Window {
-    __PERICOPE_CONFIG__?: { apiUrl?: string }
+    __ERMA_CONFIG__?: { apiUrl?: string }
   }
 }
 
@@ -21,7 +21,7 @@ declare global {
  * web container from API_URL); otherwise the build-time NEXT_PUBLIC_API_URL; otherwise local dev.
  */
 export function apiBaseUrl(): string {
-  const runtime = typeof window !== 'undefined' ? window.__PERICOPE_CONFIG__?.apiUrl : undefined
+  const runtime = typeof window !== 'undefined' ? window.__ERMA_CONFIG__?.apiUrl : undefined
   return (runtime || process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000').replace(/\/$/, '')
 }
 
@@ -39,7 +39,7 @@ http.interceptors.request.use(config => {
   return config
 })
 
-export const UNAUTHORIZED_EVENT = 'pericope:unauthorized'
+export const UNAUTHORIZED_EVENT = 'erma:unauthorized'
 
 http.interceptors.response.use(
   res => res,

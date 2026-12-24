@@ -107,7 +107,7 @@ export class FakeOrds {
 }
 
 export async function makeApp(opts: { env?: Record<string, string>; ords?: FakeOrds } = {}) {
-  const dataDir = mkdtempSync(join(tmpdir(), 'pericope-api-test-'))
+  const dataDir = mkdtempSync(join(tmpdir(), 'erma-grc-api-test-'))
   const fake = opts.ords ?? new FakeOrds()
   const config = loadConfig({
     NODE_ENV: 'test',

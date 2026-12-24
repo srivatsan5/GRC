@@ -10,10 +10,10 @@ import { useCallback, useEffect, useState } from 'react'
 import { useAuth } from '@/components/providers/auth-provider'
 
 export type Density = 'comfortable' | 'compact'
-const EVENT = 'pericope:density'
+const EVENT = 'erma:density'
 
 function key(userId: string | undefined) {
-  return `pericope_density:${userId ?? 'anon'}`
+  return `erma_density:${userId ?? 'anon'}`
 }
 
 function read(userId: string | undefined): Density {

@@ -1,4 +1,4 @@
-# The full Pericope stack: web app + API. The database is your Oracle Autonomous Database (ORDS).
+# The full ERMA-GRC stack: web app + API. The database is your Oracle Autonomous Database (ORDS).
 #
 #   cp api/.env.example api/.env      # fill it in (ORDS, JWT_SECRET, AUDIT_HMAC_KEY, …)
 #   docker compose up -d --build
@@ -9,7 +9,7 @@
 services:
   api:
     build: ./api
-    image: pericope-api:latest
+    image: erma-grc-api:latest
     init: true
     env_file: ./api/.env
     environment:
@@ -24,7 +24,7 @@ services:
 
   web:
     build: .
-    image: pericope-web:latest
+    image: erma-grc-web:latest
     init: true
     environment:
       # The URL the *browser* uses to reach the API.

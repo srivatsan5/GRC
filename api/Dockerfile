@@ -1,4 +1,4 @@
-# Pericope API — production image
+# ERMA-GRC API — production image
 FROM node:22-alpine AS build
 WORKDIR /app
 COPY package*.json ./

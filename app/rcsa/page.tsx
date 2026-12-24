@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import React, { useMemo } from 'react'
 import { ArrowRight, BarChart3, Grid3x3, TrendingDown } from 'lucide-react'
-import { PericopeLayout } from '@/components/pericope-layout'
+import { AppLayout } from '@/components/app-layout'
 import { useAuth } from '@/components/providers/auth-provider'
 import { Button } from '@/components/ui/button'
 import { Chip, CountUp, Meter, PageHeader, Stat } from '@/components/charter/primitives'
@@ -105,7 +105,7 @@ export default function RcsaHubPage() {
   ]
 
   return (
-    <PericopeLayout>
+    <AppLayout>
       <div className="space-y-6">
         <PageHeader
           eyebrow="Risk & control self-assessment"
@@ -194,7 +194,7 @@ export default function RcsaHubPage() {
           </div>
         </nav>
       </div>
-    </PericopeLayout>
+    </AppLayout>
   )
 }
 

@@ -1,15 +1,15 @@
 'use client'
 
-import { PericopeLayout } from '@/components/pericope-layout'
+import { AppLayout } from '@/components/app-layout'
 import { RequirePermission } from '@/components/require-permission'
 import { UserManagementPage } from '@/components/pages/user-management'
 
 export default function Page() {
   return (
-    <PericopeLayout>
+    <AppLayout>
       <RequirePermission action="admin">
         <UserManagementPage />
       </RequirePermission>
-    </PericopeLayout>
+    </AppLayout>
   )
 }

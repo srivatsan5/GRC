@@ -1,12 +1,12 @@
 'use client'
 
-import { PericopeLayout } from '@/components/pericope-layout'
+import { AppLayout } from '@/components/app-layout'
 import { AssetLibraryPage } from '@/components/pages/asset-library'
 
 export default function AssetLibraryPageWrapper() {
   return (
-    <PericopeLayout>
+    <AppLayout>
       <AssetLibraryPage />
-    </PericopeLayout>
+    </AppLayout>
   )
 }

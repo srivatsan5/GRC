@@ -96,7 +96,7 @@ const COLUMNS: { key: ColKey; label: string }[] = [
 const TOTAL_COLUMNS = COLUMNS.length + 1 // + Risk, which is always shown
 
 function useColumnPrefs(userId: string | undefined) {
-  const key = `pericope_register_columns:${userId ?? 'anon'}`
+  const key = `erma_register_columns:${userId ?? 'anon'}`
   const [hidden, setHidden] = useState<ColKey[] | null>(null)
   useEffect(() => {
     try {

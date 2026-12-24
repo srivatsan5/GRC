@@ -37,7 +37,7 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined)
 
 // Kept only so the audit helper can label events while a request is in flight.
-const CURRENT_USER_KEY = 'pericope_current_user'
+const CURRENT_USER_KEY = 'erma_current_user'
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const queryClient = useQueryClient()

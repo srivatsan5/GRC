@@ -1,7 +1,7 @@
 'use client'
 
 import dynamic from 'next/dynamic'
-import { PericopeLayout } from '@/components/pericope-layout'
+import { AppLayout } from '@/components/app-layout'
 
 // Lazy-load the dashboard; the placeholder mirrors its Charter layout (header, headline panel, hero row).
 const Dashboard = dynamic(() => import('@/components/pages/dashboard').then(mod => mod.Dashboard), {
@@ -24,8 +24,8 @@ const Dashboard = dynamic(() => import('@/components/pages/dashboard').then(mod 
 
 export default function DashboardPage() {
   return (
-    <PericopeLayout>
+    <AppLayout>
       <Dashboard />
-    </PericopeLayout>
+    </AppLayout>
   )
 }

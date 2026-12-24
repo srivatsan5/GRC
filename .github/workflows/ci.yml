@@ -92,5 +92,5 @@ jobs:
     needs: [api, web]
     steps:
       - uses: actions/checkout@v4
-      - run: docker build -t pericope-api:ci ./api
-      - run: docker build -t pericope-web:ci .
+      - run: docker build -t erma-grc-api:ci ./api
+      - run: docker build -t erma-grc-web:ci .

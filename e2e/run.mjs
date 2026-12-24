@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Runs the browser end-to-end suites against a real, local stack:
- *   in-memory stand-in for Oracle ORDS (:8181) → Pericope API (:5000) → production web build (:3000)
+ *   in-memory stand-in for Oracle ORDS (:8181) → ERMA-GRC API (:5000) → production web build (:3000)
  *
  * Each suite gets a fresh stack (fresh database, users and audit log).
  *
@@ -60,7 +60,7 @@ function start(label, cmd, args, opts) {
 }
 
 async function stack() {
-  const dataDir = mkdtempSync(join(tmpdir(), 'pericope-e2e-'))
+  const dataDir = mkdtempSync(join(tmpdir(), 'erma-grc-e2e-'))
   const db = start('fake ORDS', 'npx', ['tsx', 'scripts/fake-ords.ts'], { cwd: join(ROOT, 'api') })
   await waitFor('http://localhost:8181/ords/grc/', 'fake ORDS')
   const api = start('API', 'node', ['dist/server.js'], {
@@ -73,7 +73,7 @@ async function stack() {
       JWT_SECRET: randomBytes(32).toString('hex'),
       AUDIT_HMAC_KEY: randomBytes(32).toString('hex'),
       CORS_ORIGINS: 'http://localhost:3000',
-      BOOTSTRAP_ADMIN_EMAIL: 'admin@pericope.local',
+      BOOTSTRAP_ADMIN_EMAIL: 'admin@erma-grc.local',
       BOOTSTRAP_ADMIN_NAME: 'Srivatsan B',
       BOOTSTRAP_ADMIN_PASSWORD: 'Local-dev-admin-2026',
       ORDS_BASE_URL: 'http://localhost:8181/ords/grc',

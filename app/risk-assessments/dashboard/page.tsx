@@ -1,12 +1,12 @@
 'use client'
 
 import { RiskassessmentsdashboardPage } from '@/components/pages/risk-assessments-dashboard' 
-import { PericopeLayout } from '@/components/pericope-layout'
+import { AppLayout } from '@/components/app-layout'
 
 export default function Page() {
   return (
-    <PericopeLayout>
+    <AppLayout>
       <RiskassessmentsdashboardPage />
-    </PericopeLayout>
+    </AppLayout>
   )
 }

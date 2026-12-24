@@ -40,16 +40,16 @@ const errors = []
   const browser = await chromium.launch()
 
   // Setup: an administrator creates the two people in this story.
-  const admin = await login(browser, 'admin@pericope.local', 'Local-dev-admin-2026')
+  const admin = await login(browser, 'admin@erma-grc.local', 'Local-dev-admin-2026')
   for (const [email, name, role] of [
-    ['assessor@pericope.local', 'Asha Assessor', 'Assessor'],
-    ['manager@pericope.local', 'Ravi Manager', 'Risk Manager'],
+    ['assessor@erma-grc.local', 'Asha Assessor', 'Assessor'],
+    ['manager@erma-grc.local', 'Ravi Manager', 'Risk Manager'],
   ]) {
     await api(admin, 'POST', '/api/users', { email, name, role, department: 'Risk Office', password: 'Core-flow-pass-2026' })
   }
 
   // 1. The assessor adds a risk from the register.
-  const assessor = await login(browser, 'assessor@pericope.local', 'Core-flow-pass-2026')
+  const assessor = await login(browser, 'assessor@erma-grc.local', 'Core-flow-pass-2026')
   await assessor.goto(BASE + '/rcsa/identification', { waitUntil: 'networkidle' })
   await assessor.getByRole('button', { name: 'Add risk' }).first().click()
   await assessor.fill('#risk-statement', STATEMENT)
@@ -102,7 +102,7 @@ const errors = []
   check('assessor sees no Approve button', (await assessor.getByRole('button', { name: 'Approve' }).count()) === 0)
 
   // 5. The risk manager approves from the risk page.
-  const manager = await login(browser, 'manager@pericope.local', 'Core-flow-pass-2026')
+  const manager = await login(browser, 'manager@erma-grc.local', 'Core-flow-pass-2026')
   await manager.goto(`${BASE}/rcsa/identification?view=awaiting`, { waitUntil: 'networkidle' })
   check('risk manager finds it under "Awaiting approval"', (await manager.locator('main').innerText()).includes(STATEMENT.slice(0, 30)))
   await manager.goto(`${BASE}/risks/${id}`, { waitUntil: 'networkidle' })

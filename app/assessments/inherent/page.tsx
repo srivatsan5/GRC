@@ -1,12 +1,12 @@
 'use client'
 
-import { PericopeLayout } from '@/components/pericope-layout'
+import { AppLayout } from '@/components/app-layout'
 import { AssessmentsinherentPage } from '@/components/pages/assessments-inherent'
 
 export default function InherentAssessmentRoute() {
   return (
-    <PericopeLayout>
+    <AppLayout>
       <AssessmentsinherentPage />
-    </PericopeLayout>
+    </AppLayout>
   )
 }

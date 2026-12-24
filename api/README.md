@@ -1,11 +1,11 @@
-# Pericope API
+# ERMA-GRC API
 
-The single backend for Pericope ERM. It sits between the Next.js app and Oracle
+The single backend for ERMA-GRC. It sits between the Next.js app and Oracle
 Autonomous Database (ORDS REST) and is responsible for **who you are**, **what you
 may do**, **what data is valid**, and **recording what happened**.
 
 ```
-Browser ──(httpOnly session cookie)──▶ Pericope API ──(OAuth2 client credentials)──▶ Oracle ORDS
+Browser ──(httpOnly session cookie)──▶ ERMA-GRC API ──(OAuth2 client credentials)──▶ Oracle ORDS
                                             │
                                             ├── data/users.json   (users, scrypt password hashes)
                                             └── data/audit.jsonl  (hash-chained audit log, mirrored to ERM_TRN_AUDIT_LOG)
@@ -113,8 +113,8 @@ deploying a version of the API that uses new tables.
 **Docker**
 
 ```bash
-docker build -t pericope-api ./api
-docker run -d --name pericope-api -p 5000:5000 --env-file api/.env -v pericope-data:/data pericope-api
+docker build -t erma-grc-api ./api
+docker run -d --name erma-grc-api -p 5000:5000 --env-file api/.env -v pericope-data:/data erma-grc-api
 ```
 
 **VPS with pm2** (e.g. Hostinger)

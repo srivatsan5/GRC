@@ -1,12 +1,12 @@
 'use client'
 
-import { PericopeLayout } from '@/components/pericope-layout'
+import { AppLayout } from '@/components/app-layout'
 import { KrimatrixPage } from '@/components/pages/kri-matrix'
 
 export default function Page() {
   return (
-    <PericopeLayout>
+    <AppLayout>
       <KrimatrixPage />
-    </PericopeLayout>
+    </AppLayout>
   )
 }

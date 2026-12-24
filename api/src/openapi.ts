@@ -342,7 +342,7 @@ export function buildOpenApi(): Record<string, unknown> {
     components: {
       schemas,
       securitySchemes: {
-        session: { type: 'apiKey', in: 'cookie', name: 'pericope_session' },
+        session: { type: 'apiKey', in: 'cookie', name: 'erma_session' },
         bearer: { type: 'http', scheme: 'bearer', bearerFormat: 'JWT' },
       },
     },

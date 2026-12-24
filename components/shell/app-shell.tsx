@@ -18,7 +18,7 @@ import { UserMenu } from './user-menu'
 import { CommandPalette } from './command-palette'
 import { Brand, NavList, Sidebar } from './sidebar'
 
-const COLLAPSE_KEY = 'pericope_sidebar_collapsed'
+const COLLAPSE_KEY = 'erma_sidebar_collapsed'
 
 export function AppShell({ children, className }: { children: React.ReactNode; className?: string }) {
   const { hasPermission } = useAuth()

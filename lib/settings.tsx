@@ -33,7 +33,7 @@ export function useOrgSettings() {
   return { settings, bands, money, band, stored: query.data?.stored ?? false, query }
 }
 
-const ACTIVITY_KEY = 'pericope_last_activity'
+const ACTIVITY_KEY = 'erma_last_activity'
 
 /**
  * Signs the user out of this browser after `idleTimeoutMinutes` without activity in ANY tab:

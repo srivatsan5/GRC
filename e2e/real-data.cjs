@@ -22,10 +22,10 @@ const api = (p, method, path, body) => p.evaluate(async ({ API, method, path, bo
   const adminCtx = await b.newContext({ viewport: { width: 1440, height: 900 } })
   const errors = []
   adminCtx.on('page', pg => pg.on('pageerror', e => errors.push(`${pg.url()}: ${e.message}`)))
-  const admin = await login(adminCtx, 'admin@pericope.local', 'Local-dev-admin-2026')
+  const admin = await login(adminCtx, 'admin@erma-grc.local', 'Local-dev-admin-2026')
 
   // users for role tests
-  for (const [email, role] of [['maker@pericope.local', 'Assessor'], ['rm@pericope.local', 'Risk Manager'], ['viewer@pericope.local', 'Viewer']]) {
+  for (const [email, role] of [['maker@erma-grc.local', 'Assessor'], ['rm@erma-grc.local', 'Risk Manager'], ['viewer@erma-grc.local', 'Viewer']]) {
     await api(admin, 'POST', '/api/users', { email, name: role + ' Person', role, department: 'Ops', password: 'Phase2-password-1' })
   }
 
@@ -87,12 +87,12 @@ const api = (p, method, path, body) => p.evaluate(async ({ API, method, path, bo
 
   // 7. maker-checker through the UI
   const makerCtx = await b.newContext({ viewport: { width: 1440, height: 900 } })
-  const maker = await login(makerCtx, 'maker@pericope.local', 'Phase2-password-1')
+  const maker = await login(makerCtx, 'maker@erma-grc.local', 'Phase2-password-1')
   const sub = await api(maker, 'POST', '/api/workflow', { title: 'E2E: accept FX residual risk', request_type: 'Risk Acceptance', amount: 120000, approver_roles: ['Risk Manager'] })
   const selfTry = await api(maker, 'POST', `/api/workflow/${sub.data.uuid}/decision`, { decision: 'Approved' })
   check('maker cannot approve own request', selfTry.status === 403, selfTry.data?.error?.message)
   const rmCtx = await b.newContext({ viewport: { width: 1440, height: 900 } })
-  const rm = await login(rmCtx, 'rm@pericope.local', 'Phase2-password-1')
+  const rm = await login(rmCtx, 'rm@erma-grc.local', 'Phase2-password-1')
   await rm.goto(BASE + '/workflow', { waitUntil: 'networkidle' }); await rm.waitForTimeout(800)
   await rm.screenshot({ path: './e2e/screenshots/p2-workflow-rm.png' })
   const card = rm.locator('text=E2E: accept FX residual risk')
@@ -109,7 +109,7 @@ const api = (p, method, path, body) => p.evaluate(async ({ API, method, path, bo
 
   // 8. viewer is read-only
   const vCtx = await b.newContext({ viewport: { width: 1440, height: 900 } })
-  const viewer = await login(vCtx, 'viewer@pericope.local', 'Phase2-password-1')
+  const viewer = await login(vCtx, 'viewer@erma-grc.local', 'Phase2-password-1')
   await viewer.goto(BASE + '/vendor-risk', { waitUntil: 'networkidle' }); await viewer.waitForTimeout(600)
   const addBtns = await viewer.locator('button:has-text("Add"), button:has-text("New")').count()
   check('viewer sees no add/new buttons on vendor register', addBtns === 0, `buttons=${addBtns}`)

@@ -1,12 +1,12 @@
 'use client'
 
-import { PericopeLayout } from '@/components/pericope-layout'
+import { AppLayout } from '@/components/app-layout'
 import { ProvisioningAllAssessmentsPage } from '@/components/pages/provisioning-all-assessments'
 
 export default function ProvisioningRoute() {
   return (
-    <PericopeLayout>
+    <AppLayout>
       <ProvisioningAllAssessmentsPage />
-    </PericopeLayout>
+    </AppLayout>
   )
 }

@@ -1,8 +1,8 @@
 {
-  "name": "pericope-api",
+  "name": "erma-grc-api",
   "version": "4.0.0",
   "private": true,
-  "description": "Pericope ERM API — authenticated backend-for-frontend over Oracle ORDS",
+  "description": "ERMA-GRC API — authenticated backend-for-frontend over Oracle ORDS",
   "type": "module",
   "main": "dist/server.js",
   "engines": {

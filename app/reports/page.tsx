@@ -1,12 +1,12 @@
 'use client'
 
-import { PericopeLayout } from '@/components/pericope-layout'
+import { AppLayout } from '@/components/app-layout'
 import { ReportsPage } from '@/components/pages/reports'
 
 export default function ReportsRoute() {
   return (
-    <PericopeLayout>
+    <AppLayout>
       <ReportsPage />
-    </PericopeLayout>
+    </AppLayout>
   )
 }

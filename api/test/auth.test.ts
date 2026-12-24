@@ -30,7 +30,7 @@ describe('authentication', () => {
     expect(res.body.user.passwordHash).toBeUndefined()
     expect(res.body.permissions).toContain('create')
     const cookie = String(res.headers['set-cookie'])
-    expect(cookie).toMatch(/pericope_session=/)
+    expect(cookie).toMatch(/erma_session=/)
     expect(cookie).toMatch(/HttpOnly/i)
     expect(cookie).toMatch(/SameSite=Lax/i)
   })

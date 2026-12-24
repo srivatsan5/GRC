@@ -257,7 +257,7 @@ table([
     ['Web app', 'Next.js 16, React, TypeScript, Tailwind CSS', 'Fast, typed UI; every number comes from the API, nothing is stored only in the browser.'],
     ['API', 'Node.js 22, Express 5, zod validation, JWT sessions', 'Enforces roles, approvals and validation on the server, where the user cannot bypass them.'],
     ['Database', 'Oracle Autonomous Database (23ai) through ORDS', 'Managed, secure cloud database; 216 tables and 247 enforced foreign keys in our installation.'],
-    ['Quality', 'Vitest, Supertest, Playwright, ESLint, GitHub Actions CI, Docker', '94 API tests, 18 web unit tests, 49 end-to-end browser checks, run on every push.'],
+    ['Quality', 'Vitest, Supertest, Playwright, ESLint, GitHub Actions CI, Docker', '94 API tests, 21 web unit tests, 49 end-to-end browser checks, run on every push.'],
 ], [1.0, 2.3, 3.1])
 
 # ====================================================================== 4 demo
@@ -422,7 +422,7 @@ qa = [
     ('How does the hash chain work?', 'Each audit entry stores HMAC-SHA-256(key, previous hash + entry). Verification recomputes the chain; any edit, insertion or deletion breaks it. The key is secret, so an outsider cannot recompute a forged chain.'),
     ('Then how did L1 succeed?', 'L1 assumed an insider who has the key. With the key you can recompute everything. That is why we list external anchoring as future work. We report it rather than hide it.'),
     ('What does maker-checker add?', 'One person cannot both create and approve. ERMA-GRC reads the record’s creator from the audit trail and refuses self-approval, as you saw in Scene 7.'),
-    ('How did you test the system?', 'There are 94 API tests, 18 web unit tests and 49 end-to-end browser checks across three suites (core flow, real data, security). They run in GitHub Actions on every push, together with lint, type checks, `npm audit` and Docker builds. Separately, the 23-scenario evaluation compared the two systems.'),
+    ('How did you test the system?', 'There are 94 API tests, 21 web unit tests and 49 end-to-end browser checks across three suites (core flow, real data, security). They run in GitHub Actions on every push, together with lint, type checks, `npm audit` and Docker builds. Separately, the 23-scenario evaluation compared the two systems.'),
     ('How do you calculate the risk score?', 'Likelihood (1–5) × impact (1–5), giving 1–25. Bands: Low below 7, Moderate 7–11, High 12–15, Critical 16 and above, configurable in Settings. SLE is entered by the assessor, never derived.'),
     ('Inherent versus residual?', 'Inherent is the risk before controls. Residual is the risk after controls, rated separately by a person, not computed by a formula.'),
     ('What happens if two approvers click Approve at the same time?', 'Only one decision is stored; the second receives a conflict (HTTP 409). We tested this in scenario G1.'),

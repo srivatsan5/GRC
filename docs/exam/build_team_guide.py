@@ -515,7 +515,7 @@ segment('Niranthar M Javagal', 'N5', 'Honest errors: take the database offline',
     'I reconnect and click Try again. Everything is back, and nothing was lost or faked.',
 ], img='database-outage.png')
 segment('Niranthar M Javagal', 'N6', 'How we tested it', '30 s', None, [
-    'The project has **94 API tests, 18 unit tests and 49 end-to-end browser tests**. They run automatically on GitHub on every change, with lint, type checks and a security audit of the libraries.',
+    'The project has **94 API tests, 21 unit tests and 49 end-to-end browser tests**. They run automatically on GitHub on every change, with lint, type checks and a security audit of the libraries.',
     'Back to Srivatsan for the results.',
 ])
 
@@ -583,7 +583,7 @@ qa = [
     ('Rithvik', 'How does the hash chain detect tampering?', 'Each entry stores an HMAC-SHA-256 of the previous hash plus the entry. Verification recomputes the chain; any edit, insertion or deletion breaks it. The key is secret.'),
     ('Rithvik', 'Can someone defeat the audit trail?', 'A person holding the secret key could recompute it. That is our stated limitation; the fix is storing checkpoints outside the system.'),
     ('Rithvik', 'What if two approvers click Approve at the same moment?', 'Only one decision is saved; the other gets a conflict error. We tested this.'),
-    ('Niranthar', 'How did you test the system?', '94 API tests, 18 unit tests and 49 end-to-end browser tests, run automatically in GitHub Actions on every change, plus 23 scenarios comparing the old and new systems.'),
+    ('Niranthar', 'How did you test the system?', '94 API tests, 21 unit tests and 49 end-to-end browser tests, run automatically in GitHub Actions on every change, plus 23 scenarios comparing the old and new systems.'),
     ('Niranthar', 'What happens if the database goes down?', 'The app shows a clear error and never pretends a save worked. We showed this live.'),
     ('Niranthar', 'Is it protected against common web attacks?', 'Server-side input validation, an allow-list of tables and columns, blocked path traversal, CSRF header check, CORS allow-list, rate limits and httpOnly cookies.'),
     ('Niranthar', 'How would you deploy it?', 'Two Docker images, web and API, behind HTTPS, connected to the Oracle database; health and readiness checks and structured logs.'),
@@ -667,7 +667,7 @@ table([
     ['ERMA-GRC: problems prevented', '18 of 18 (and 3 of 4 beyond the audit)'],
     ['Database', 'Oracle Autonomous Database, 216 tables, 247 foreign keys'],
     ['Roles', '5: Administrator, Risk Manager, Assessor, Auditor, Viewer'],
-    ['Tests', '94 API · 18 unit · 49 end-to-end'],
+    ['Tests', '94 API · 21 unit · 49 end-to-end'],
     ['Risk bands', 'Low < 7 · Moderate 7–11 · High 12–15 · Critical ≥ 16'],
     ['Account lock', '5 wrong attempts → 15 minutes'],
     ['Session', '8 hours, httpOnly cookie'],

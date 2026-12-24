@@ -203,7 +203,7 @@ table([
 ], [3.2, 3.2])
 h2('3.4 Testing')
 items([
-    '**94** API tests, **18** web unit tests and **49** end-to-end browser checks.',
+    '**94** API tests, **21** web unit tests and **49** end-to-end browser checks.',
     'All run in a **GitHub Actions CI pipeline** on every push, together with lint, type checks and npm audit (dependency security scan).',
 ])
 
@@ -275,7 +275,7 @@ items([
     '**Conference:** LEAD-2027, IIM Shillong (20–22 January 2027), Track 1: Information Systems: Theory and Practice.',
     '**Status:** full paper submitted. ____________________ (write the current status: under review / accepted).',
 ])
-note('**Tip for the answer sheet:** write each heading, then 5–8 points under it. Draw Fig. 1 neatly with the three tiers and the labelled arrows. Learn the numbers by heart: **7 failure modes, 7 principles, 23 scenarios, 4/18 vs 18/18, 3/4, 94 + 18 + 49 tests, 216 tables.**')
+note('**Tip for the answer sheet:** write each heading, then 5–8 points under it. Draw Fig. 1 neatly with the three tiers and the labelled arrows. Learn the numbers by heart: **7 failure modes, 7 principles, 23 scenarios, 4/18 vs 18/18, 3/4, 94 + 21 + 49 tests, 216 tables.**')
 
 d.core_properties.title = 'ERMA-GRC: Project Lab Examination write-up'
 d.core_properties.author = ''

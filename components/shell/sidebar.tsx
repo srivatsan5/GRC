@@ -2,7 +2,6 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { PanelLeftClose, PanelLeftOpen } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { useAuth } from '@/components/providers/auth-provider'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
@@ -102,31 +101,21 @@ export function NavList({ collapsed = false, onNavigate }: { collapsed?: boolean
   )
 }
 
-export function Sidebar({ collapsed, onToggle }: { collapsed: boolean; onToggle: () => void }) {
+/** The button that collapses and expands it is in the top bar (app-shell), so it is always in view. */
+export function Sidebar({ collapsed }: { collapsed: boolean }) {
   return (
     <aside
+      id="app-sidebar"
       className="sticky top-0 hidden h-dvh flex-col bg-sidebar transition-[width] duration-(--duration-slow) ease-out lg:flex print:hidden"
       style={{ width: collapsed ? 'var(--layout-sidebar-rail)' : 'var(--layout-sidebar-width)' }}
       aria-label="Sidebar"
     >
-      <div className={cn('flex h-(--layout-topbar-height) shrink-0 items-center', collapsed ? 'justify-center' : 'justify-between pr-2 pl-5')}>
+      <div className={cn('flex h-(--layout-topbar-height) shrink-0 items-center', collapsed ? 'justify-center' : 'pr-2 pl-5')}>
         <Brand collapsed={collapsed} />
-        {!collapsed && (
-          <button type="button" onClick={onToggle} aria-label="Collapse sidebar" className="inline-flex size-8 items-center justify-center rounded-md text-muted-foreground hover:bg-hover hover:text-foreground focus-ring">
-            <PanelLeftClose className="size-4" aria-hidden="true" />
-          </button>
-        )}
       </div>
       <div className={cn('min-h-0 flex-1 overflow-y-auto pb-4', collapsed ? 'px-2.5' : 'px-3')}>
         <NavList collapsed={collapsed} />
       </div>
-      {collapsed && (
-        <div className="flex justify-center pb-4">
-          <button type="button" onClick={onToggle} aria-label="Expand sidebar" className="inline-flex size-9 items-center justify-center rounded-md text-muted-foreground hover:bg-hover hover:text-foreground focus-ring">
-            <PanelLeftOpen className="size-4" aria-hidden="true" />
-          </button>
-        </div>
-      )}
     </aside>
   )
 }

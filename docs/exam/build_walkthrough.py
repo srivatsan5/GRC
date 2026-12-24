@@ -328,7 +328,7 @@ bullets([
     'Minimise the terminals. Close any file that shows secrets. **Never open `api\\.env` in front of the examiner.**',
     'Zoom the browser to 90% (Ctrl + minus) so whole pages fit on the screen.',
 ])
-box('ABOUT THE SMALL “N” BUTTON', ['A small round **N** button may appear at the bottom-left of the screen. It is the Next.js developer indicator, shown only because the app runs with `npm run dev`. It is not part of ERMA-GRC; ignore it or close it with its ×.'], 'F2F2F2', GREY)
+box('ABOUT THE SMALL “N” BUTTON', ['A small round **N** button may appear at the bottom-right of the screen (bottom-left in the screenshots in this guide). It is the Next.js developer indicator, shown only because the app runs with `npm run dev`. It is not part of ERMA-GRC; ignore it or close it with its ×.'], 'F2F2F2', GREY)
 
 # ============================================================================ PART 3 OPENING TALK
 page_break()
@@ -400,6 +400,7 @@ step(1, 'The sign-in page', True, '1 min', 'http://localhost:3000 (sign out firs
      img='login.jpg')
 step(2, 'The layout: sidebar, search, alerts and your account', True, '1 min', 'Any page',
      show=['Point to the **left sidebar** and its groups: Dashboard · RCSA lifecycle (steps 1–5) · Analytics · Controls & policy · Enterprise risk · Administration.',
+           'Click the **panel button** at the top, left of the page name, to collapse the sidebar to icons; click it again to expand it.',
            'Click the **search box** at the top (or press **Ctrl + K**). Type “risk” to show that it finds pages and records. Press Esc.',
            'Click the **bell**: it lists what needs attention (KRI breaches, approvals waiting). Close it.',
            'Click your **name** at the top right: theme (Light / Dark), density (Comfortable / Compact), **Change password**, **Sign out**. Close it.'],

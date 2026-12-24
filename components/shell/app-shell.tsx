@@ -6,7 +6,7 @@
  * attention bell, user menu). Below lg the sidebar becomes a drawer.
  */
 import { Suspense, useEffect, useState } from 'react'
-import { Eye, Menu, Search } from 'lucide-react'
+import { Eye, Menu, PanelLeftClose, PanelLeftOpen, Search } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { useAuth } from '@/components/providers/auth-provider'
 import { useOrgSettings } from '@/lib/settings'
@@ -54,13 +54,24 @@ export function AppShell({ children, className }: { children: React.ReactNode; c
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-md focus:bg-card focus:px-3 focus:py-2 focus:shadow-popover">
         Skip to content
       </a>
-      <Sidebar collapsed={collapsed} onToggle={toggle} />
+      <Sidebar collapsed={collapsed} />
 
       <div className="flex min-w-0 flex-1 flex-col lg:py-2 lg:pr-2 print:p-0">
         <div className="flex min-h-full flex-1 flex-col bg-background lg:rounded-xl print:min-h-0 print:bg-transparent lg:shadow-[0_0_0_1px_var(--border)] print:shadow-none">
           <header className="sticky top-0 z-30 flex h-(--layout-topbar-height) shrink-0 items-center gap-3 border-b border-transparent bg-background/90 px-4 backdrop-blur-[2px] sm:px-6 lg:rounded-t-xl lg:px-(--layout-page-gutter) print:hidden">
             <button type="button" onClick={() => setDrawer(true)} aria-label="Open navigation" className="inline-flex size-9 items-center justify-center rounded-md text-foreground-secondary hover:bg-hover lg:hidden focus-ring">
               <Menu className="size-5" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={toggle}
+              aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+              title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+              aria-expanded={!collapsed}
+              aria-controls="app-sidebar"
+              className="-ml-2 hidden size-9 shrink-0 items-center justify-center rounded-md text-foreground-secondary hover:bg-hover hover:text-foreground lg:inline-flex focus-ring"
+            >
+              {collapsed ? <PanelLeftOpen className="size-5" aria-hidden="true" /> : <PanelLeftClose className="size-5" aria-hidden="true" />}
             </button>
             <div className="min-w-0 flex-1">
               <Breadcrumbs />

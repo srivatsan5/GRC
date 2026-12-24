@@ -8,6 +8,8 @@ const nextConfig = {
   distDir: process.env.NEXT_DIST_DIR || '.next',
   // Don't write AGENTS.md / CLAUDE.md into the repo on `next dev`.
   agentRules: false,
+  // The development badge covers the bottom of the sidebar in its default corner (bottom-left).
+  devIndicators: { position: 'bottom-right' },
   // Shown in the footer, from package.json (no hardcoded version strings).
   env: { NEXT_PUBLIC_APP_VERSION: version },
   output: 'standalone',

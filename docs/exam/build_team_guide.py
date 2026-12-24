@@ -103,12 +103,20 @@ def para(text, size=None, after=4, italic=False, align=None):
     return p
 
 
+BREAK = {'next': False}
+
+
 def page_break():
-    d.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
+    # The next heading starts a new page ("page break before"), so a page that is
+    # already full never gets an extra blank page after it.
+    BREAK['next'] = True
 
 
 def h1(text, color=GREEN):
     p = d.add_paragraph()
+    if BREAK['next']:
+        p.paragraph_format.page_break_before = True
+        BREAK['next'] = False
     p.paragraph_format.space_before = Pt(8)
     p.paragraph_format.space_after = Pt(6)
     p.paragraph_format.keep_with_next = True
@@ -275,9 +283,9 @@ p = d.add_paragraph(); run(p, 'Project Lab Examination  ·  BCG786 Project Phase
 d.add_paragraph()
 table([
     ['Member', 'USN', 'Part', 'Time'],
-    ['**Srivatsan B** (team leader)', '1AT23CG104', 'Opening, problem, method, architecture, security · results and closing · leads questions', '9½ min'],
+    ['**Srivatsan B** (team leader)', '1AT23CG104', 'Opening, problem, objectives, method, architecture · results, limitations and closing', '8½ min'],
     ['**Raja Vishnu**', '1AT23CG080', 'Demo 1: the risk lifecycle (dashboard → add, rate and submit a risk)', '4 min'],
-    ['**Rithvik R**', '1AT23CG084', 'Demo 2: approvals and security (maker-checker, blocked self-approval, users, audit trail)', '4 min'],
+    ['**Rithvik R**', '1AT23CG084', 'Security design + Demo 2: approvals and security (maker-checker, blocked self-approval, users, audit trail)', '5 min'],
     ['**Niranthar M Javagal**', '1AT23CG071', 'Demo 3: analytics and reliability (heatmaps, KRIs, modules, reports, database outage)', '4 min'],
 ], [1.75, 0.95, 3.15, 0.7], row_fill=speaker_fill(0))
 para('Total: **22 minutes** of presentation, then questions. Every click in this guide was tested on the running application.', italic=True)
@@ -285,12 +293,12 @@ para('Total: **22 minutes** of presentation, then questions. Every click in this
 h2('What is in this guide')
 table([
     ['Part', 'Contents', 'Read by'],
-    ['1', 'The plan on one page: the run sheet and the six team rules', 'Everyone (learn it)'],
+    ['1', 'The plan on one page: the run sheet and the seven team rules', 'Everyone (learn it)'],
     ['2', 'Role cards: what each person owns, so nobody overlaps', 'Everyone'],
     ['3', 'Preparation: days before, night before, exam morning, with an owner for every task', 'Everyone'],
     ['4', 'Set-up after the write-up (5 minutes)', 'Everyone'],
     ['5–8', 'The script: one part per speaker, with what to do, say and point at', 'Each speaker: own part by heart, others once'],
-    ['9', 'Questions: who answers what, and how to pass a question', 'Everyone'],
+    ['9', 'Questions: everyone answers; who takes which topic; how to add to a teammate’s answer without clashing', 'Everyone'],
     ['10', 'The code map for “show me the code” questions', 'Srivatsan, Rithvik'],
     ['11', 'If something goes wrong: the fix and who does it', 'Everyone'],
     ['12', 'Short versions (10 minutes) and what to do if someone is absent', 'Everyone'],
@@ -308,11 +316,11 @@ table([
     ['1:30', 'S3 The problem we found', 'Srivatsan', 'Chrome · Admin · Dashboard'],
     ['3:00', 'S4 Objectives and method', 'Srivatsan', 'Answer sheet / board'],
     ['4:30', 'S5 Architecture', 'Srivatsan', 'Diagram on sheet or board'],
-    ['6:30', 'S6 Security design', 'Srivatsan', 'Diagram'],
-    ['7:30', 'R1 Dashboard', 'Raja', 'Chrome · Admin · Dashboard'],
-    ['8:30', 'R2 Lifecycle and register', 'Raja', 'Incognito · Assessor · Risk register'],
-    ['9:15', 'R3 Add and rate a risk', 'Raja', 'Incognito · Assessor'],
-    ['10:45', 'R4 Detail panel and submit', 'Raja', 'Incognito · Assessor'],
+    ['6:30', 'R1 Dashboard', 'Raja', 'Chrome · Admin · Dashboard'],
+    ['7:30', 'R2 Lifecycle and register', 'Raja', 'Incognito · Assessor · Risk register'],
+    ['8:15', 'R3 Add and rate a risk', 'Raja', 'Incognito · Assessor'],
+    ['9:45', 'R4 Detail panel and submit', 'Raja', 'Incognito · Assessor'],
+    ['10:45', 'K0 Security design', 'Rithvik', 'Diagram (Edge stays open behind)'],
     ['11:45', 'K1 Approve (maker-checker)', 'Rithvik', 'Edge · Risk Manager'],
     ['12:45', 'K2 Self-approval blocked', 'Rithvik', 'Edge · Risk Manager'],
     ['13:45', 'K3 Users and roles', 'Rithvik', 'Chrome · Admin · Users'],
@@ -324,45 +332,46 @@ table([
     ['18:30', 'N5 Database offline (Wi-Fi off)', 'Niranthar', 'Chrome · Admin · Risk register'],
     ['19:30', 'N6 How we tested', 'Niranthar', 'Chrome · Admin'],
     ['20:00', 'S7–S9 Results, limits, future, close', 'Srivatsan', 'Chrome · Admin · Dashboard'],
-    ['22:00', 'Questions', 'Srivatsan leads', 'Whatever is asked'],
+    ['22:00', 'Questions', 'Whoever is asked (topic owner, Part 9)', 'Whatever is asked'],
 ], [0.6, 2.5, 1.35, 2.1], size=9, row_fill=speaker_fill(2))
 
-h2('The six team rules (this is what keeps it smooth)')
+h2('The seven team rules (this is what keeps it smooth)')
 bullets([
     '**One voice, one mouse.** Only the person speaking touches the laptop. Everyone else keeps their hands off the keyboard and mouse.',
     '**Where to stand.** The speaker stands at the laptop. The **next** speaker stands just to the right, ready. The other two stand behind, facing the examiner.',
     '**Hand over with a sentence, not silence.** Each speaker ends with their hand-over line (it names the next person and topic), steps aside, and the next person steps in and starts at once.',
     '**Leave the screen ready.** Each speaker ends on the exact window the next speaker needs (Part 1 table, last column). Nobody has to search for a window.',
-    '**Nobody corrects a teammate in front of the examiner.** If someone makes a small slip, let it go. If it is a wrong fact, Srivatsan adds one calm sentence at the end of that segment: “To add to that …”.',
-    '**Questions go through Srivatsan.** He either answers or passes the question by name (Part 9). Only one person answers at a time.',
+    '**Nobody corrects a teammate in front of the examiner.** A small slip: let it go. A wrong fact: the **owner of that topic** (Part 9.2) adds one calm sentence when the speaker has finished: “May I add one point? …”.',
+    '**Everyone answers questions.** Whoever the examiner asks, answers. An open question is taken by the owner of that topic, who speaks up on their own. Nobody answers for someone else, and only one person speaks at a time (Part 9).',
+    '**One set of facts.** Everyone quotes the same numbers and words (Part 13): ERMA-GRC, “the old system”, “tamper-evident” (never “tamper-proof” or “hack-proof”), 4 of 18 vs 18 of 18.',
 ], numbered=True)
 
 # ============================================================================ PART 2 ROLE CARDS
 page_break()
 h1('Part 2. Role cards (who owns what)')
 para('Each card lists everything that person owns. If something is not on your card, it belongs to someone else, so there are no overlaps and no conflicts.', italic=True)
-role_card('Srivatsan B', 'Team leader', '9½ minutes',
-          'Greeting, what GRC is, the problem, objectives and method, architecture, security design, results, limitations, future enhancements, closing.',
-          'The laptop during S1–S6 and S7–S9. Starts and stops the application. Keeps time.',
-          'Architecture, technology choices, method, results, limitations, future work, and any question nobody else owns.',
+role_card('Srivatsan B', 'Team leader', '8½ minutes',
+          'Greeting, what GRC is, the problem, objectives and method, architecture, results, limitations, future enhancements, closing.',
+          'The laptop during S1–S5 and S7–S9. Starts and stops the application. Keeps time.',
+          'The problem and the audit, objectives, method and phases, architecture, Oracle and technology choices, results, limitations, future work.',
           'Start the API and the web app; check `/ready`.',
           'Rithvik (if Rithvik is absent, Srivatsan does Part 7).',
           'Chrome · Administrator · Dashboard.',
-          'Chrome · Administrator · Dashboard (after S6), and again after S9.',
-          '“Now Raja will show how a risk moves through the system.”')
+          'Chrome · Administrator · Dashboard (after S5), and again after S9.',
+          '“Now Raja will show how a risk moves through the system.” At the very end: “Thank you. We are happy to answer your questions.”')
 role_card('Raja Vishnu', 'Risk lifecycle', '4 minutes',
           'Dashboard, the RCSA lifecycle, the risk register, adding and rating a risk, the risk detail panel, submitting for approval.',
           'The laptop during R1–R4. The **Chrome Incognito** window (Assessor).',
-          'RCSA, risk scoring and bands, inherent and residual risk, SLE, the risk register.',
+          'GRC and RCSA ideas, risk scoring and bands, inherent and residual risk, SLE, the risk register, “Not rated”, the web app (Next.js / React) and how the dashboard gets its numbers.',
           'Open the three browser windows and sign in; zoom to 90%.',
           'Niranthar.',
           'Chrome · Administrator · Dashboard.',
           '**Edge** window (Risk Manager) brought to the front, on the Risk register.',
           '“I’ve submitted it, and as an Assessor I can’t approve it. Rithvik will show how approval works.”')
-role_card('Rithvik R', 'Approvals and security', '4 minutes',
-          'Maker-checker approval, the blocked self-approval, users and roles, the tamper-evident audit trail.',
+role_card('Rithvik R', 'Security and approvals', '5 minutes',
+          'The security design (passwords, sessions, roles, audit chain), maker-checker approval, the blocked self-approval, users and roles, the tamper-evident audit trail.',
           'The laptop during K1–K4. The **Edge** window (Risk Manager), then Chrome (Admin).',
-          'Maker-checker, roles, sign-in and passwords, sessions, the audit hash chain, “show me the code” for these.',
+          'Security design, maker-checker, roles, sign-in and passwords, sessions, CSRF, the audit hash chain, simultaneous approvals, “show me the code” for these.',
           'Open the code tabs in VS Code; close the `api\\.env` tab; minimise the terminals.',
           'Srivatsan.',
           'Edge · Risk Manager · Risk register.',
@@ -371,7 +380,7 @@ role_card('Rithvik R', 'Approvals and security', '4 minutes',
 role_card('Niranthar M Javagal', 'Analytics and reliability', '4 minutes',
           'Heatmaps, key risk indicators, controls and other modules, reports and settings, the database-offline demo, testing.',
           'The laptop during N1–N6. Chrome (Admin). The laptop **Wi-Fi switch**.',
-          'KRIs, heatmaps, reports, error handling, testing, deployment, web security.',
+          'KRIs, heatmaps, risk appetite, reports, the other modules, error handling, the Oracle connection, testing and CI, deployment, protection against common web attacks.',
           'Check the internet and that the Oracle database is Available; keep the hotspot ready.',
           'Raja.',
           'Chrome · Administrator · Heatmaps.',
@@ -459,12 +468,12 @@ para('Why three windows: one browser keeps one sign-in, so each role needs its o
 
 # ============================================================================ PART 5 SRIVATSAN OPENING
 page_break()
-h1('Part 5. Srivatsan: opening (7½ minutes)', rgb('1F4E79'))
-para('Goal: in seven and a half minutes the examiner understands **what GRC is, what was wrong with the old system, what you set out to do, how you did it, and how ERMA-GRC is built.** Speak slowly; look at the examiner, not the screen.', italic=True)
+h1('Part 5. Srivatsan: opening (6½ minutes)', rgb('1F4E79'))
+para('Goal: in six and a half minutes the examiner understands **what GRC is, what was wrong with the old system, what you set out to do, how you did it, and how ERMA-GRC is built.** Speak slowly; look at the examiner, not the screen.', italic=True)
 segment('Srivatsan B', 'S1', 'Greeting and team', '30 s', 'Chrome · Admin · Dashboard', None, [
     'Good morning, sir/madam. We are batch [number]. I am Srivatsan, the team leader, with Raja Vishnu, Rithvik and Niranthar.',
     'Our project is **ERMA-GRC**, a secure, full-lifecycle enterprise risk management system built on the governance, risk and compliance model.',
-    'I will explain the problem and the design. Then Raja will show the risk lifecycle, Rithvik approvals and security, and Niranthar analytics and reliability. I will close with the results.',
+    'I will explain the problem and the design. Then Raja will show the risk lifecycle, Rithvik our security design and approvals, and Niranthar analytics and reliability. I will close with the results.',
 ])
 segment('Srivatsan B', 'S2', 'What GRC is, and why it matters', '1 min', 'Chrome · Admin · Dashboard', None, [
     'Every organisation has risks: cyber attacks, fraud, supplier failure, new regulations. **Enterprise risk management** means identifying these risks, rating them, controlling them and monitoring them.',
@@ -499,12 +508,6 @@ segment('Srivatsan B', 'S5', 'System architecture', '2 min', 'Your drawn diagram
     'Everything you will see today is live data from our Oracle database.',
 ])
 image('architecture.png', 5.4, HERE)
-segment('Srivatsan B', 'S6', 'Security design', '1 min', 'Diagram', None, [
-    'Passwords are stored only as **scrypt hashes**. Five wrong attempts lock the account for fifteen minutes.',
-    'A signed session token sits in an **httpOnly cookie** that browser scripts cannot read, and every change needs an extra CSRF header.',
-    'There are **five roles**, Administrator, Risk Manager, Assessor, Auditor and Viewer, enforced by the server, not just by hiding buttons.',
-    'The audit trail is a **hash chain**: each entry carries an HMAC-SHA-256 of the one before, so any change to history is detected.',
-])
 box('HAND-OVER → RAJA', ['Say: “**Now Raja will show how a risk moves through the system.**”', 'Leave Chrome (Admin) on the Dashboard. Step to the side; Raja steps in.'], 'E8EEF6', rgb('1F4E79'))
 
 # ============================================================================ PART 6 RAJA
@@ -546,13 +549,20 @@ segment('Raja Vishnu', 'R4', 'The detail panel and submission', '1 min', 'Chrome
     'Here is the full picture of one risk: its position on the matrix, the controls that reduce it, the action plans and its approval status.',
     'Residual risk, the risk after controls, says “Not rated” until someone rates it. Nothing is calculated behind the user’s back.',
 ], img='risk-detail.png')
-box('HAND-OVER → RITHVIK', ['Say: “**I’ve submitted it, and as an Assessor I can’t approve it. Rithvik will show how approval works.**”',
+box('HAND-OVER → RITHVIK', ['Say: “**I’ve submitted it, and as an Assessor I can’t approve it. Rithvik will explain our security design and show how approval works.**”',
                             'Alt + Tab to the **Edge** window (Risk Manager) and open **Risk register**. Step aside; Rithvik steps in.'], 'FBF1E2', rgb('7A4A00'))
 
 # ============================================================================ PART 7 RITHVIK
 page_break()
-h1('Part 7. Rithvik: approvals and security (4 minutes)', rgb('5B2C6F'))
+h1('Part 7. Rithvik: security and approvals (5 minutes)', rgb('5B2C6F'))
 para('Goal: prove that **nobody can approve their own work**, that **roles are enforced by the server**, and that **the history cannot be changed without detection.**', italic=True)
+segment('Rithvik R', 'K0', 'Security design', '1 min', 'Point at the application tier on the drawn diagram (Edge stays open behind)', None, [
+    'Before I show approvals, here is how ERMA-GRC protects every action.',
+    'Passwords are stored only as **scrypt hashes**, never as plain text. Five wrong attempts lock the account for fifteen minutes.',
+    'After sign-in, a signed session token sits in an **httpOnly cookie** that browser scripts cannot read, and every change needs an extra CSRF header.',
+    'There are **five roles**, Administrator, Risk Manager, Assessor, Auditor and Viewer, and the **server** checks the role on every request, not just by hiding buttons.',
+    'And every action goes into an audit trail that is a **hash chain**, which I will show you in a moment.',
+])
 segment('Rithvik R', 'K1', 'Maker-checker approval', '1 min', 'Edge · Risk Manager · Risk register', [
     'Optional: show **Controls & policy → Approvals** (the approvals inbox), then back to **Risk register**.',
     'Click Raja’s ransomware risk → **Approve** → **Approve** again in the confirmation box → **“Risk approved”**.',
@@ -655,51 +665,85 @@ segment('Srivatsan B', 'S9', 'Future enhancements and close', '45 s', None, None
 
 # ============================================================================ PART 9 QUESTIONS
 page_break()
-h1('Part 9. Questions: who answers what')
-h2('9.1 The question protocol')
-bullets([
-    'The examiner usually looks at the leader. **Srivatsan listens to the whole question**, then either answers it or passes it by name: “**Rithvik built the approval part. Rithvik?**”',
-    'If the examiner asks someone directly, **that person answers**. Nobody else speaks unless Srivatsan invites them: “**Raja, would you like to add anything?**”',
-    'Answer in **two or three sentences**: the direct answer first, then one supporting fact. Stop. Do not lecture.',
-    'If you are not sure: “**We haven’t explored that yet. It would be a good future enhancement.**” Never guess or invent.',
-    'If the examiner points out a weakness: “**Thank you, that’s a fair point. We would fix it by …**” Never argue.',
-    'If the examiner asks to see something, the owner of that screen drives the laptop (Part 2).',
-])
-h2('9.2 Who owns which topic')
+h1('Part 9. Questions: everyone answers')
+para('Questions are part of the marks for **each** student. The examiner wants to hear all four of you, so questions are shared by topic, not routed through the leader. These rules keep it fair and smooth.', italic=True)
+h2('9.1 Who answers: the five situations')
 table([
-    ['Topic of the question', 'Answered by', 'Back-up'],
-    ['Problem, objectives, method, architecture, technology choices, results, limitations, future work, “what is new”', 'Srivatsan', 'Rithvik'],
-    ['RCSA, risk score and bands, inherent / residual, SLE, the risk register', 'Raja', 'Niranthar'],
-    ['Maker-checker, roles, sign-in, passwords, sessions, audit hash chain, security code', 'Rithvik', 'Srivatsan'],
-    ['KRIs, heatmaps, reports, error handling, testing, deployment, web security', 'Niranthar', 'Raja'],
-    ['Anything not listed', 'Srivatsan', '—'],
-], [3.9, 1.3, 1.35], row_fill=speaker_fill(1))
+    ['Situation', 'Who answers', 'How'],
+    ['The examiner **names someone** or looks straight at them', '**That person**', 'Answers fully. Nobody else speaks unless the examiner asks the group or the person invites help.'],
+    ['An **open question** to the whole team', 'The **topic owner** (9.2)', 'Speaks up within two seconds: “**I’ll take that, sir/madam.**” Nobody waits for the leader.'],
+    ['The question **covers two topics**', 'Both owners, **one after the other**', 'The first owner answers their half and says: “**Rithvik can explain the security side.**” The second continues.'],
+    ['The owner **doesn’t know**', 'The owner, honestly', '“**I’m not sure about that detail.**” Then a teammate may offer: “**May I add?**” If nobody knows: “**We haven’t explored that yet; it would be a good future enhancement.**”'],
+    ['The examiner asks to **see** something', 'The topic owner **drives the laptop**', 'The owner takes the mouse, shows it, and hands it back. One person at the laptop at a time.'],
+], [2.05, 1.45, 3.05], size=9)
+h2('9.2 Topic owners and back-ups')
+table([
+    ['Topic of the question', 'Owner', 'Back-up'],
+    ['The problem and the audit, objectives, method and phases, architecture, why Oracle, results, limitations, future work, “what is new”', 'Srivatsan', 'Rithvik'],
+    ['GRC and RCSA ideas, risk score and bands, inherent / residual, SLE, the risk register, “Not rated”, the web app (Next.js / React), how the dashboard gets its data', 'Raja', 'Niranthar'],
+    ['Security design, passwords, sessions and cookies, CSRF, roles, maker-checker, self-approval, the audit hash chain, simultaneous approvals', 'Rithvik', 'Srivatsan'],
+    ['KRIs, heatmaps, risk appetite, reports, the other modules, error handling, the Oracle connection, testing and CI, deployment, web attacks', 'Niranthar', 'Raja'],
+    ['A topic not listed', 'The person who **knows it best** volunteers; if two start at once, the one who has answered **fewer** questions goes first', '—'],
+], [3.9, 1.3, 1.35], row_fill=speaker_fill(1), size=9)
+h2('9.3 Adding to a teammate’s answer (without clashing)')
+bullets([
+    '**Wait until they have completely finished.** Never interrupt, finish their sentence, or whisper to them.',
+    'Ask first: “**May I add one point?**” Then add **one or two sentences**, and stop.',
+    '**Never contradict** in front of the examiner. If a teammate said something slightly wrong, add the right fact gently: “**To add to that, the bands are Low below 7 …**”. Discuss it afterwards.',
+    'If the examiner says “**I asked him / her**”, smile, say “**Sorry, sir/madam**”, and stay quiet.',
+])
+h2('9.4 Keep it balanced')
+bullets([
+    'Aim for **everyone to answer at least two questions**. If one person has answered three in a row, the next open question goes to someone else who can answer it.',
+    'Srivatsan does **not** answer for others. As leader, his job is only to thank the examiner at the end and, if a silence goes on for more than three seconds, to name the owner kindly: “**Raja worked on this part.**”',
+    'Answer in **two or three sentences**: the direct answer first, then one supporting fact. Stop. Offer to show it: “**Shall I show you on screen?**”',
+    'If the examiner points out a weakness: “**Thank you, that’s a fair point. We would fix it by …**” Never argue.',
+])
+h2('9.5 Six questions every member must be able to answer')
+para('Any of these can be asked to any of you, so all four learn them.', italic=True)
+for q, a in [
+    ('What is ERMA-GRC, in one sentence?', 'A secure risk management web application where every rating, approval and audit entry shown on screen is real, recorded and checked by the server.'),
+    ('What was wrong with the old system?', 'It invented ratings, overwrote approvals, trusted anyone claiming to be an admin, kept an editable audit trail in the browser, and said “saved” when saving failed.'),
+    ('What are the three tiers?', 'A Next.js web app (shows data), a Node.js API (signs in, checks roles, validates, approves, writes the audit trail) and Oracle Autonomous Database (stores everything).'),
+    ('What is the main result?', 'On the 18 problems from the audit, the old system prevented 4 and ERMA-GRC prevented all 18.'),
+    ('What is maker-checker?', 'One person creates a record and a different person approves it. ERMA-GRC blocks self-approval on the server.'),
+    ('Did you use any AI tools?', 'Whoever is asked answers truthfully: how the team used them, what you did yourselves, and how you checked the results.'),
+]:
+    p = d.add_paragraph(); p.paragraph_format.space_after = Pt(0); p.paragraph_format.keep_with_next = True
+    run(p, 'Q. ' + q, bold=True)
+    p = d.add_paragraph(); p.paragraph_format.left_indent = Inches(0.25); p.paragraph_format.space_after = Pt(5)
+    rich(p, 'A. ' + a)
 
-h2('9.3 Question bank')
+h2('9.6 Question bank by owner (7 each)')
 qa = [
     ('Srivatsan', 'What problem does your project solve?', 'GRC software produces evidence that management trusts. We showed that poor design can make that evidence false, and built a system whose design prevents it.'),
     ('Srivatsan', 'Why three tiers?', 'Separation of concerns: the browser only displays, the server enforces every rule, and the database stores the data. Security only in the browser can be bypassed.'),
     ('Srivatsan', 'Why Oracle Autonomous Database?', 'A managed, patched, secure cloud database with strong integrity (foreign keys and check constraints). ORDS gives REST access with OAuth2, so the app never holds the database password.'),
-    ('Srivatsan', 'Why Next.js and Node.js?', 'One language, TypeScript, from front to back; type checking catches errors early; both are widely used and well supported.'),
     ('Srivatsan', 'What methodology did you follow?', 'Design science: audit the problem, define design rules, build, deploy, test, then report. The build itself ran in five phases.'),
     ('Srivatsan', 'How is this different from commercial GRC tools?', 'Tools like Archer or ServiceNow are expensive and closed. Ours is designed so the evidence it shows can be trusted, and we tested exactly that against the old system.'),
     ('Srivatsan', 'What are the limitations?', 'A KRI status sent straight to the API is still accepted, and an insider with the audit key could rewrite history. Both are planned fixes.'),
     ('Srivatsan', 'What would you do next?', 'Server-side status for every metric, audit checkpoints outside the system, user accounts in Oracle, single sign-on, email alerts, money-based risk analysis and a mobile-friendly version.'),
-    ('Srivatsan', 'Did you use any AI tools?', 'Answer truthfully: how your team used them, what you did yourselves, and how you checked the results.'),
     ('Raja', 'What is RCSA?', 'Risk and control self-assessment: business units identify their risks, rate them, record the controls and monitor them, in a cycle.'),
     ('Raja', 'How is the risk score calculated?', 'Likelihood 1–5 times impact 1–5, giving 1–25. Low below 7, Moderate 7–11, High 12–15, Critical 16 and above; the bands can be changed in Settings.'),
     ('Raja', 'Inherent versus residual risk?', 'Inherent is before controls; residual is after controls. Residual is rated by a person, not calculated automatically.'),
     ('Raja', 'What is SLE?', 'Single loss expectancy: the money lost if the risk happens once. The assessor enters it; it is never invented.'),
-    ('Rithvik', 'What is maker-checker?', 'One person creates a record, a different person approves it. ERMA-GRC refuses self-approval on the server.'),
+    ('Raja', 'Why show “Not rated” instead of a default value?', 'A default number looks like a real assessment and misleads management. “Not rated” tells the truth: nobody has assessed it yet.'),
+    ('Raja', 'Why Next.js and React for the web app?', 'Fast, component-based pages, and TypeScript from front to back, so type checking catches mistakes early. It is widely used and well supported.'),
+    ('Raja', 'Where do the dashboard numbers come from?', 'Every figure is calculated from the Oracle database through the API when the page loads. Nothing on screen is hard-coded or kept only in the browser.'),
+    ('Rithvik', 'What is maker-checker, and where is it enforced?', 'One person creates a record and a different person approves it. The server checks it: it finds the record’s creator in the audit trail and refuses self-approval.'),
     ('Rithvik', 'How does the server know who the user is?', 'From a signed session token in an httpOnly cookie, never from anything the browser claims, like a header or a name in the request.'),
     ('Rithvik', 'How are passwords protected?', 'Hashed with scrypt and a random salt; 12+ characters with letters and numbers; 5 wrong attempts lock the account for 15 minutes; a locked account shows the same message as a wrong password.'),
+    ('Rithvik', 'What is CSRF and how do you stop it?', 'Cross-site request forgery: another website trying to send requests with the user’s cookie. The API refuses any change without the X-Requested-With header or from a website not on its allow-list.'),
     ('Rithvik', 'How does the hash chain detect tampering?', 'Each entry stores an HMAC-SHA-256 of the previous hash plus the entry. Verification recomputes the chain; any edit, insertion or deletion breaks it. The key is secret.'),
     ('Rithvik', 'Can someone defeat the audit trail?', 'A person holding the secret key could recompute it. That is our stated limitation; the fix is storing checkpoints outside the system.'),
     ('Rithvik', 'What if two approvers click Approve at the same moment?', 'Only one decision is saved; the other gets a conflict error. We tested this.'),
+    ('Niranthar', 'What is a key risk indicator?', 'A measured number, such as outage hours per month, with an amber and a red threshold. Its status comes from the latest reading and the thresholds.'),
+    ('Niranthar', 'What does the Movement heatmap show?', 'How far each risk moved from its inherent position to its residual position after controls, so you can see which controls actually work.'),
+    ('Niranthar', 'What happens if the database goes down?', 'The app shows a clear error and never pretends a save worked, as we showed live by turning the Wi-Fi off.'),
+    ('Niranthar', 'How does the API connect to Oracle?', 'Through Oracle REST Data Services, with an OAuth2 client ID and secret. The app never has the database password, and tables refuse requests without a token.'),
     ('Niranthar', 'How did you test the system?', '94 API tests, 21 unit tests and 49 end-to-end browser tests, run automatically on GitHub on every change, plus 23 scenarios comparing the old and the new system.'),
-    ('Niranthar', 'What happens if the database goes down?', 'The app shows a clear error and never pretends a save worked, as we showed live.'),
     ('Niranthar', 'Is it protected against common web attacks?', 'Server-side input validation, an allow-list of tables and columns, blocked path traversal, a CSRF header check, a CORS allow-list, rate limits and httpOnly cookies.'),
-    ('Niranthar', 'How would you deploy it?', 'Two Docker images, web and API, behind HTTPS, connected to the Oracle database, with health and readiness checks and structured logs.'),
+    ('Niranthar', 'How would you deploy it?', 'Two Docker images, web and API, behind HTTPS on a server, connected to the Oracle database, with health and readiness checks and structured logs.'),
 ]
 cur = None
 for owner, q, a in qa:
@@ -757,7 +801,6 @@ box('CALM WORDS IF SOMETHING BREAKS (whoever is speaking)', [
 ], 'FBF0EE')
 
 # ============================================================================ PART 12 SHORT + ABSENT
-page_break()
 h1('Part 12. Short versions and absences')
 h2('12.1 If the examiner says “you have 10 minutes”')
 para('Srivatsan says “Understood, we’ll show the essentials” and the team switches to this order (same hand-over lines):')
@@ -770,11 +813,11 @@ table([
     ['Srivatsan', 'S7 results table, one-line close', '1 min'],
 ], [1.2, 4.55, 0.8], row_fill=speaker_fill(0))
 h2('12.2 If the examiner says “just show us the application”')
-para('Skip S2–S6 (Srivatsan gives only S1 and one sentence on the architecture) and go straight to Raja. Srivatsan explains the architecture during questions instead.')
+para('Skip S2–S5 (Srivatsan gives only S1 and one sentence on the architecture) and go straight to Raja; Rithvik skips K0. The architecture and security design are then explained during questions, by their owners.')
 h2('12.3 If someone is absent')
 table([
     ['Absent', 'Their part is done by', 'Note'],
-    ['Srivatsan', 'Rithvik (opening and closing) and Raja (leads questions)', 'Rithvik learns Part 5 and S7–S9'],
+    ['Srivatsan', 'Rithvik (opening and closing); his question topics go to Rithvik', 'Rithvik learns Part 5 and S7–S9'],
     ['Raja', 'Niranthar', 'Niranthar learns Part 6'],
     ['Rithvik', 'Srivatsan', 'Srivatsan learns Part 7'],
     ['Niranthar', 'Raja', 'Raja learns Part 8'],
@@ -784,9 +827,9 @@ para('This is why everyone reads every part once.', italic=True)
 # ============================================================================ PART 13 CHECKLISTS
 h1('Part 13. Personal checklists')
 for name, items in [
-    ('Srivatsan B', ['5 signed reports', 'Drive upload done and checked', 'Laptop + charger, charged 100%', '`check:db` shows three ✓', 'Starts the two terminals; checks `/ready`', 'Keeps time and leads questions']),
+    ('Srivatsan B', ['5 signed reports', 'Drive upload done and checked', 'Laptop + charger, charged 100%', '`check:db` shows three ✓', 'Starts the two terminals; checks `/ready`', 'Keeps time; thanks the examiner and invites questions at the end']),
     ('Raja Vishnu', ['Group copy of the report', 'Logins slip (3 accounts)', 'Opens the three browser windows, signs in, zoom 90%', 'Deletes practice risks after every rehearsal']),
-    ('Rithvik R', ['Creates the 3 demo accounts (before the day)', 'Opens the code tabs; closes `api\\.env`; minimises terminals', 'Knows Part 10 by heart']),
+    ('Rithvik R', ['Creates the 3 demo accounts (before the day)', 'Opens the code tabs; closes `api\\.env`; minimises terminals', 'Knows K0 (security design) and Part 10 by heart']),
     ('Niranthar M Javagal', ['Hotspot phone with data', 'Pen drive with the backup video', 'Starts the Oracle database the night before; checks it in the morning', 'Knows where the Wi-Fi switch is']),
 ]:
     fg, bg, _ = SPK[name]
